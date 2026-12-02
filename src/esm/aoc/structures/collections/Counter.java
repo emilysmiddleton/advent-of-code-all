@@ -8,6 +8,14 @@ import java.util.Set;
 public class Counter<T> {
 
     private final Map<T, Long> counts = new LinkedHashMap<>();
+
+    public Counter() {
+    }
+
+    public Counter(final List<T> input) {
+        input.forEach(this::add);
+    }
+
     public void add(final T value) {
         if (!counts.containsKey(value)) {
             counts.put(value, 0L);
@@ -28,7 +36,18 @@ public class Counter<T> {
         return counts.toString();
     }
 
-    public List<T> getSortedKeysAscending() {
+    /**
+     * Sorts keys by count.
+     */
+    public List<T> getSortedKeys(final boolean ascending) {
+        var sorted = getSortedKeysAscending();
+        if (!ascending) {
+            sorted = sorted.reversed();
+        }
+        return sorted;
+    }
+
+    private List<T> getSortedKeysAscending() {
         return counts.entrySet().stream()
             .sorted(Map.Entry.comparingByValue())
             .map(Map.Entry::getKey)
