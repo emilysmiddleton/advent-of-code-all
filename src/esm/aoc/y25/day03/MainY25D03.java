@@ -19,8 +19,8 @@ public class MainY25D03 {
             .stream()
             .map(InputMapper::getIntegerList)
             .toList();
-        System.out.println(STR."Part 1: \{solve(inputs, 2)}");
-        System.out.println(STR."Part 2: \{solve(inputs, 12)}");
+        System.out.println("Part 1: {" + solve(inputs, 2)+ "}");
+        System.out.println("Part 2: {" + solve(inputs, 12)+ "}");
     }
 
     private static long solve(final List<List<Integer>> inputs, final int targetSize) {

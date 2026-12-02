@@ -13,8 +13,8 @@ public class MainY24D05 {
     public static void main(String[] args) {
         final var rules = InputReader.readSeparated("2024/day05_1.txt", "\\|").stream().map(InputMapper::getIntegerList).toList();
         final var updates = InputReader.readSeparated("2024/day05_2.txt", ",").stream().map(InputMapper::getIntegerList).toList();
-        System.out.println(STR."Part 1: \{solve1(rules, updates)}");
-        System.out.println(STR."Part 2: \{solve2(rules, updates)}");
+        System.out.println("Part 1: {" + solve1(rules, updates)+ "}");
+        System.out.println("Part 2: {" + solve2(rules, updates)+ "}");
     }
 
     private static long solve1(final List<List<Integer>> rules, final List<List<Integer>> updates) {

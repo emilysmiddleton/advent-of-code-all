@@ -12,8 +12,8 @@ public class MainY24D11 {
 
     public static void main(String[] args) {
         final var stones = InputMapper.getLongList(InputReader.readSpaceSeparated("2024/day11.txt").getFirst());
-        System.out.println(STR."Part 1: \{solve(stones, 25)}");
-        System.out.println(STR."Part 2: \{solve(stones, 75)}");
+        System.out.println("Part 1: {" + solve(stones, 25)+ "}");
+        System.out.println("Part 2: {" + solve(stones, 75)+ "}");
     }
 
     private static long solve(final List<Long> stones, final int repeat) {

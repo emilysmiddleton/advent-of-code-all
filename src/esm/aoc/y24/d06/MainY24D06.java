@@ -8,8 +8,8 @@ import esm.aoc.structures.grid.Direction;
 public class MainY24D06 {
 
     public static void main(String[] args) {
-        System.out.println(STR."Part 1: \{solve1()}");
-        System.out.println(STR."Part 2: \{solve2()}");
+        System.out.println("Part 1: {" + solve1()+ "}");
+        System.out.println("Part 2: {" + solve2()+ "}");
     }
 
     private static long solve1() {

@@ -11,8 +11,8 @@ public class MainY25D04 {
 
     public static void main(String[] args) {
         final CharGrid grid = InputReader.readCharGrid("2025/day04.txt");
-        System.out.println(STR."Part 1: \{solve1(grid)}");
-        System.out.println(STR."Part 1: \{solve2(grid)}");
+        System.out.println("Part 1: {" + solve1(grid)+ "}");
+        System.out.println("Part 1: {" + solve2(grid)+ "}");
     }
 
     private static long solve1(final CharGrid grid) {

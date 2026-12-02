@@ -12,8 +12,8 @@ public class MainY24D08 {
 
     public static void main(String[] args) {
         final var grid = InputReader.readCharGrid("2024/day08.txt");
-        System.out.println(STR."Part 1: \{solve(false, grid)}");
-        System.out.println(STR."Part 2: \{solve(true, grid)}");
+        System.out.println("Part 1: {" + solve(false, grid)+ "}");
+        System.out.println("Part 2: {" + solve(true, grid)+ "}");
     }
 
     private static long solve(final boolean includeAll, final CharGrid grid) {

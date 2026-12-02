@@ -10,8 +10,8 @@ public class MainY25D08 {
 
     public static void main(String[] args) {
         final List<Coordinate3D> input = InputReader.readLines("2025/day08.txt", Coordinate3D::parse);
-        System.out.println(STR."Part 1: \{solve1(input)}");
-        System.out.println(STR."Part 2: \{solve2(input)}");
+        System.out.println("Part 1: {" + solve1(input)+ "}");
+        System.out.println("Part 2: {" + solve2(input)+ "}");
     }
 
     private static int solve1(final List<Coordinate3D> input) {

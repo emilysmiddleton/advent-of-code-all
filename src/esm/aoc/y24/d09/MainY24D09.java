@@ -11,8 +11,8 @@ public class MainY24D09 {
 
     public static void main(String[] args) {
         final var input = getFiles(InputReader.readSeparated("2024/day09.txt", "").getFirst());
-        System.out.println(STR."Part 1: \{solve1(input)}");
-        System.out.println(STR."Part 2: \{solve2(input)}");
+        System.out.println("Part 1: {" + solve1(input)+ "}");
+        System.out.println("Part 2: {" + solve2(input)+ "}");
     }
 
     private static BigInteger solve1(final List<File> list) {

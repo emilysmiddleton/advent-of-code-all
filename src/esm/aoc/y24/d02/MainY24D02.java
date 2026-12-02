@@ -11,8 +11,8 @@ public class MainY24D02 {
 
     public static void main(String[] args) {
         final var reports = InputReader.readSpaceSeparated("2024/day02.txt", InputMapper::getIntegerList);
-        System.out.println(STR."Part 1: \{solve1(reports)}");
-        System.out.println(STR."Part 2: \{solve2(reports)}");
+        System.out.println("Part 1: {" + solve1(reports)+ "}");
+        System.out.println("Part 2: {" + solve2(reports)+ "}");
     }
 
     private static long solve1(final List<List<Integer>> reports) {

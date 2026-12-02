@@ -18,8 +18,8 @@ public class MainY25D06 {
         final List<Column> columns = getColumns(grid);
         final List<Equation> part1 = columns.stream().map(MainY25D06::columnToEquationPart1).toList();
         final List<Equation> part2 = columns.stream().map(MainY25D06::columnToEquationPart2).toList();
-        System.out.println(STR."Part 1: \{solve(part1)}");
-        System.out.println(STR."Part 1: \{solve(part2)}");
+        System.out.println("Part 1: {" + solve(part1)+ "}");
+        System.out.println("Part 1: {" + solve(part2)+ "}");
     }
 
     private static long solve(final List<Equation> equations) {

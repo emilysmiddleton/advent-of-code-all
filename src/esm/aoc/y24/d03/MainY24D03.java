@@ -8,12 +8,12 @@ import esm.aoc.input.InputMapper;
 public class MainY24D03 {
 
     private static final Pattern MUL_PATTERN = Pattern.compile("mul\\(([0-9]{1,3}),([0-9]{1,3})\\)");
-    private static final Pattern INSTRUCTION_PATTERN = Pattern.compile(STR."\{MUL_PATTERN.pattern()}|do\\(\\)|don't\\(\\)");
+    private static final Pattern INSTRUCTION_PATTERN = Pattern.compile(MUL_PATTERN.pattern() + "|do\\(\\)|don't\\(\\)");
 
     public static void main(String[] args) {
         final var input = String.join("", FileReader.readStrings("2024/day03.txt"));
-        System.out.println(STR."Part 1: \{solve1(input)}");
-        System.out.println(STR."Part 2: \{solve2(input)}");
+        System.out.println("Part 1: {" + solve1(input)+ "}");
+        System.out.println("Part 2: {" + solve2(input)+ "}");
     }
 
     private static long solve1(final String input) {

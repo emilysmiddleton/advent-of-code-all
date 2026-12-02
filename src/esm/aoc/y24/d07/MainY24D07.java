@@ -12,8 +12,8 @@ public class MainY24D07 {
     public static void main(String[] args) {
         final var list = InputReader.readSeparated("2024/day07.txt", ":? ").stream().map(InputMapper::getLongList).toList();
         System.out.println(list);
-        System.out.println(STR."Part 1: \{solve1(list)}");
-        System.out.println(STR."Part 2: \{solve2(list)}");
+        System.out.println("Part 1: {" + solve1(list)+ "}");
+        System.out.println("Part 2: {" + solve2(list)+ "}");
     }
 
     private static long solve1(final List<List<Long>> list) {

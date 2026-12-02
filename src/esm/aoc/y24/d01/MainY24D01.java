@@ -13,8 +13,8 @@ public class MainY24D01 {
         final var lines = InputReader.readPattern("2024/day01.txt", PATTERN);
         final var left = lines.stream().map(List::getFirst).map(Integer::parseInt).sorted().toList();
         final var right = lines.stream().map(list -> list.get(1)).map(Integer::parseInt).sorted().toList();
-        System.out.println(STR."Part 1: \{solve1(left, right)}");
-        System.out.println(STR."Part 2: \{solve2(left, right)}");
+        System.out.println("Part 1: {" + solve1(left, right)+ "}");
+        System.out.println("Part 2: {" + solve2(left, right)+ "}");
     }
 
     private static int solve1(final List<Integer> left, final List<Integer> right) {

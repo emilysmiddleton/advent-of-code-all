@@ -13,7 +13,7 @@ public enum Operator {
             case "-" -> SUBTRACT;
             case "*" -> MULTIPLY;
             case "/" -> DIVIDE;
-            default -> throw new IllegalArgumentException(STR."Unknown operator: \{input}");
+            default -> throw new IllegalArgumentException("Unknown operator: {" + input + "}");
         };
     }
 

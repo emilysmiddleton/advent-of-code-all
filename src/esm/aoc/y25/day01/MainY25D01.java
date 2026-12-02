@@ -15,8 +15,8 @@ public class MainY25D01 {
                 .stream().map(MainY25D01::convertToNumber).toList();
         final Dial dial = new Dial();
         instructions.forEach(dial::turn);
-        System.out.println(STR."Part 1: \{dial.stopsAtZeroCounter}");
-        System.out.println(STR."Part 1: \{dial.pointsAtZeroCounter}");
+        System.out.println("Part 1: {" + dial.stopsAtZeroCounter+ "}");
+        System.out.println("Part 1: {" + dial.pointsAtZeroCounter+ "}");
     }
 
     private static Instruction convertToNumber(final List<String> sequence) {

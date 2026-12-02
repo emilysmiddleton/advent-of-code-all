@@ -13,8 +13,8 @@ public class MainY24D10 {
 
     public static void main(String[] args) {
         final var grid = InputReader.readGrid("2024/day10.txt", Integer::parseInt);
-        System.out.println(STR."Part 1: \{solve1(grid)}");
-        System.out.println(STR."Part 2: \{solve2(grid)}");
+        System.out.println("Part 1: {" + solve1(grid)+ "}");
+        System.out.println("Part 2: {" + solve2(grid)+ "}");
     }
 
     private static long solve1(final Grid<Integer> grid) {

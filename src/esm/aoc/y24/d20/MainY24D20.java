@@ -15,8 +15,8 @@ public class MainY24D20 {
 
     public static void main(String[] args) throws InterruptedException {
         final var grid = InputReader.readCharGrid("2024/day20.txt");
-        System.out.println(STR."Part 1: \{solve(grid, 2)}");
-        System.out.println(STR."Part 2: \{solve(grid, 20)}");
+        System.out.println("Part 1: {" + solve(grid, 2)+ "}");
+        System.out.println("Part 2: {" + solve(grid, 20)+ "}");
     }
 
     private static long solve(final CharGrid grid, final int limit) {

@@ -13,8 +13,8 @@ public class MainY25D05 {
         final List<List<String>> input = InputReader.readGroups("2025/day05.txt", s -> s);
         final List<Range> ranges = input.get(0).stream().map(Range::parse).toList();
         final List<Long> ids = input.get(1).stream().map(Long::parseLong).toList();
-        System.out.println(STR."Part 1: \{solve1(ranges, ids)}");
-        System.out.println(STR."Part 1: \{solve2(ranges)}");
+        System.out.println("Part 1: {" + solve1(ranges, ids)+ "}");
+        System.out.println("Part 1: {" + solve2(ranges)+ "}");
     }
 
     private static long solve1(final List<Range> ranges, final List<Long> ids) {

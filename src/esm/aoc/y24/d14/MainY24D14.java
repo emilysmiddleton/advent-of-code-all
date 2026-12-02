@@ -24,8 +24,8 @@ public class MainY24D14 {
 
     public static void main(String[] args) throws InterruptedException {
         final var robots = InputReader.readPattern("2024/day14.txt", PATTERN).stream().map(MainY24D14::parse).collect(Collectors.toSet());
-        System.out.println(STR."Part 1: \{solve1(robots)}");
-        System.out.println(STR."Part 2: \{solve2(robots)}");
+        System.out.println("Part 1: {" + solve1(robots)+ "}");
+        System.out.println("Part 2: {" + solve2(robots)+ "}");
     }
 
     private static long solve1(final Set<Robot> robots) {

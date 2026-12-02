@@ -10,10 +10,10 @@ public class MainY24D13 {
 
     private static final long OFFSET = 10000000000000L;
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         final var configs = InputReader.readGroups("2024/day13.txt", Config::parse);
-        System.out.println(STR."Part 1: \{solve(configs, 0)}");
-        System.out.println(STR."Part 2: \{solve(configs, OFFSET)}");
+        System.out.println("Part 1: {" + solve(configs, 0) + "}");
+        System.out.println("Part 2: {" + solve(configs, OFFSET) + "}");
     }
 
     private static long solve(final List<Config> configList, final long offset) {

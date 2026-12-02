@@ -11,8 +11,8 @@ public class MainY24D19 {
     public static void main(String[] args) throws InterruptedException {
         final var towels = InputReader.readSeparated("2024/day19_1.txt", ", ").getFirst();
         final var patterns = InputReader.readStrings("2024/day19_2.txt");
-        System.out.println(STR."Part 1: \{solve1(towels, patterns)}");
-        System.out.println(STR."Part 2: \{solve2(towels, patterns)}");
+        System.out.println("Part 1: {" + solve1(towels, patterns)+ "}");
+        System.out.println("Part 2: {" + solve2(towels, patterns)+ "}");
     }
 
     private static long solve1(final List<String> towels, final List<String> patterns) {
