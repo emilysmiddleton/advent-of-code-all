@@ -1,6 +1,7 @@
 package esm.aoc.structures.collections;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -26,4 +27,12 @@ public class Counter<T> {
     public String toString() {
         return counts.toString();
     }
+
+    public List<T> getSortedKeysAscending() {
+        return counts.entrySet().stream()
+            .sorted(Map.Entry.comparingByValue())
+            .map(Map.Entry::getKey)
+            .toList();
+    }
+
 }
