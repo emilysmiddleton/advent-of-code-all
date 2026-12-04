@@ -1,17 +1,11 @@
 package esm.aoc.y26.day03;
 
-import java.util.ArrayList;
 import java.util.LinkedHashSet;
-import java.util.List;
 import java.util.Set;
 
 import esm.aoc.input.InputReader;
-import esm.aoc.structures.collections.Counter;
-import esm.aoc.structures.combinations.Combinations;
 import esm.aoc.structures.grid.CharGrid;
 import esm.aoc.structures.grid.Coordinate;
-import esm.aoc.structures.grid.Direction;
-import esm.aoc.y26.day02.Colour;
 
 public class MainY26D03 {
 
