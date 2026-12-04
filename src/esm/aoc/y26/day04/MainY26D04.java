@@ -40,8 +40,11 @@ public class MainY26D04 {
         for(int i = 0; i < width; i++) {
             final Set<String> colours = new LinkedHashSet<>();
             for (int j = 0; i + j < barcode.size(); j += width) {
-                colours.add(barcode.get(j + i));
-                if (!(colours.size() == 1 || colours.contains("?") && colours.size() == 2)) {
+                final var colour = barcode.get(j + i);
+                if (!"?".equals(colour)) {
+                    colours.add(colour);
+                }
+                if (colours.size() > 1) {
                     return false;
                 }
             }
