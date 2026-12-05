@@ -19,25 +19,26 @@ public class MainY26D05 {
     }
 
     private static int solvePart1(final List<Instruction> instructions) {
-        final Set<Integer> numbers = new LinkedHashSet<>();
-        numbers.add(0);
-        for (int i = 0; i < 3; i++) {
-            numbers.addAll(getPossibleNextNumber(numbers, instructions));
-        }
-        return Utils.sum(numbers);
+        return solve(instructions, 3);
     }
 
     private static int solvePart2(final List<Instruction> instructions) {
         final List<Instruction> limitedInstructions = instructions.stream().map(MainY26D05::limitOutput).toList();
+        return solve(limitedInstructions, Integer.MAX_VALUE);
+    }
+
+    private static int solve(final List<Instruction> instructions, final int limit) {
         final Set<Integer> allNumbers = new LinkedHashSet<>();
         Set<Integer> newNumbers = new LinkedHashSet<>();
         allNumbers.add(0);
         newNumbers.add(0);
-        while (!newNumbers.isEmpty()) {
-            final var nextNumbers = getPossibleNextNumber(newNumbers, limitedInstructions);
+        int presses = 0;
+        while (!newNumbers.isEmpty() && presses < limit) {
+            final var nextNumbers = getPossibleNextNumber(newNumbers, instructions);
             newNumbers = new LinkedHashSet<>(nextNumbers);
             newNumbers.removeAll(allNumbers);
             allNumbers.addAll(nextNumbers);
+            presses++;
         }
         return Utils.sum(allNumbers);
     }
