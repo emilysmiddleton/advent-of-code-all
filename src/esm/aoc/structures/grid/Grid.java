@@ -18,10 +18,10 @@ public class Grid<T> {
     private long maxX;
     private long maxY;
 
-    private final Map<Coordinate, T> map;
+    private final Map<Coordinate, T> map = new LinkedHashMap<>();
 
     public Grid(final Map<Coordinate, T> map) {
-        this.map = map;
+        this.map.putAll(map);
         minX = map.keySet().stream().mapToLong(Coordinate::x).min().orElseThrow();
         maxX = map.keySet().stream().mapToLong(Coordinate::x).max().orElseThrow();
         minY = map.keySet().stream().mapToLong(Coordinate::y).min().orElseThrow();

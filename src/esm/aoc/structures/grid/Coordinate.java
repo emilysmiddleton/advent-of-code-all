@@ -72,4 +72,5 @@ public record Coordinate(long x, long y) {
     public static final Comparator<Coordinate> Y_THEN_X = Comparator
             .comparingLong(Coordinate::y)
             .thenComparingLong(Coordinate::x);
+
 }
