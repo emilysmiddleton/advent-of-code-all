@@ -17,9 +17,12 @@ public class MainY26D09 {
         System.out.println(resolved);
         System.out.println(sum(resolved));
         final LoopBuilder loopBuilder = new LoopBuilder(resolved);
+        final var start = System.currentTimeMillis();
         final Grid<Square> loop = loopBuilder.resolveSingleLoop();
         System.out.println(loop);
         System.out.println(sum(loop));
+        final var stop = System.currentTimeMillis();
+        System.out.println(stop - start);
     }
 
     private static long sum(final Grid<Square> grid) {

@@ -57,7 +57,6 @@ public class NextTracesFunction implements NextStateFunction<State> {
                 return set.containsAll(connections);
             });
             if (loop) {
-                System.out.println("Discarding looped option");
                 return true;
             }
         }
