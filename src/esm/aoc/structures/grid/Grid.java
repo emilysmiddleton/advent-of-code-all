@@ -13,19 +13,23 @@ import static esm.aoc.structures.grid.Direction.UP;
 
 public class Grid<T> {
 
-    private long minX;
-    private long minY;
-    private long maxX;
-    private long maxY;
+    private Long minX = null;
+    private Long minY = null;
+    private Long maxX = null;
+    private Long maxY = null;
 
     private final Map<Coordinate, T> map = new LinkedHashMap<>();
 
+    public Grid() {
+        this(new LinkedHashMap<>());
+    }
+
     public Grid(final Map<Coordinate, T> map) {
         this.map.putAll(map);
-        minX = map.keySet().stream().mapToLong(Coordinate::x).min().orElseThrow();
-        maxX = map.keySet().stream().mapToLong(Coordinate::x).max().orElseThrow();
-        minY = map.keySet().stream().mapToLong(Coordinate::y).min().orElseThrow();
-        maxY = map.keySet().stream().mapToLong(Coordinate::y).max().orElseThrow();
+        map.keySet().stream().mapToLong(Coordinate::x).min().ifPresent(l -> minX = l);
+        map.keySet().stream().mapToLong(Coordinate::x).max().ifPresent(l -> maxX = l);
+        map.keySet().stream().mapToLong(Coordinate::y).min().ifPresent(l -> minY = l);
+        map.keySet().stream().mapToLong(Coordinate::y).max().ifPresent(l -> maxY = l);
     }
 
     public Map<Coordinate, T> getMap() {
@@ -72,11 +76,12 @@ public class Grid<T> {
 
     public void put(final Coordinate coordinate, final T value) {
         map.put(coordinate, value);
-        minX = Math.min(minX, coordinate.x());
-        maxX = Math.max(maxX, coordinate.x());
-        minY = Math.min(minY, coordinate.y());
-        maxY = Math.max(maxY, coordinate.y());
+        minX = minX == null ? coordinate.x() : Math.min(minX, coordinate.x());
+        maxX = maxX == null ? coordinate.x() : Math.max(maxX, coordinate.x());
+        minY = minY == null ? coordinate.y() : Math.min(minY, coordinate.y());
+        maxY = maxY == null ? coordinate.y() : Math.max(maxY, coordinate.y());
     }
+
     @Override
     public String toString() {
         final var builder = new StringBuilder();
@@ -120,12 +125,20 @@ public class Grid<T> {
         return getColumn(x).stream().map(this::get).toList();
     }
 
-    public List<List<T>> getColumnValues() {
-        final List<List<T>> values = new java.util.ArrayList<>();
-        for (int x = (int) minX; x <= maxX; x++) {
-            values.add(getColumnValues(x));
-        }
-        return values;
+    public List<T> getFirstColumn() {
+        return getColumnValues(0);
+    }
+
+    public List<T> getLastColumn() {
+        return getColumnValues(maxX);
+    }
+
+    public List<T> getFirstRow() {
+        return getRowValues(0);
+    }
+
+    public List<T> getLastRow() {
+        return getRowValues(maxY);
     }
 
     public List<Coordinate> getRow(final long y) {
