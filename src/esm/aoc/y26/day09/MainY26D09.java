@@ -8,8 +8,6 @@ import static esm.aoc.input.InputReader.readCharGrid;
 
 public class MainY26D09 {
 
-    private static final long ADD = 100_000_000_000_000L;
-
     static void main(String[] args) {
         final CharGrid grid = readCharGrid("2026/day09.txt");
         final GridBuilder builder = new GridBuilder(grid);
