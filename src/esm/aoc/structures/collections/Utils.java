@@ -1,7 +1,11 @@
 package esm.aoc.structures.collections;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -37,6 +41,27 @@ public class Utils {
         final var copy = new ArrayList<>(list);
         copy.add(thing);
         return copy;
+    }
+
+    public static <T> Set<T> addAndCopySet(final Set<T> set, final T thing) {
+        final var copy = new LinkedHashSet<>(set);
+        copy.add(thing);
+        return copy;
+    }
+
+    /**
+     * New copy of everything in the list with the right added
+     */
+    private static <T> List<List<T>> expandOne(final List<List<T>> list, final T thing) {
+        return list.isEmpty() ?
+            Collections.singletonList(Collections.singletonList(thing)) :
+            list.stream().map(ts -> addAndCopy(ts, thing)).toList();
+    }
+
+    public static <T> List<List<T>> expandAll(final List<List<T>> list, final List<T> things) {
+        List<List<T>> expanded = new ArrayList<>();
+        things.stream().map(t -> expandOne(list, t)).forEach(expanded::addAll);
+        return expanded;
     }
 
 }

@@ -1,16 +1,12 @@
 package esm.aoc.y26.day10;
 
-import java.util.Collections;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Set;
 
+import esm.aoc.structures.collections.Utils;
 import esm.aoc.structures.grid.Coordinate;
 import esm.aoc.structures.tree.NextStateFunction;
 
-public class MoveFunction implements NextStateFunction<State> {
-
-    private final Set<Coordinate> seen = new LinkedHashSet<>();
+public class MoveFunction implements NextStateFunction<PathState> {
     private final Region region;
 
     public MoveFunction(Region region) {
@@ -18,17 +14,21 @@ public class MoveFunction implements NextStateFunction<State> {
     }
 
     @Override
-    public List<State> apply(State state) {
-        if (seen.contains(state.robot())) {
-            return Collections.emptyList();
-        }
-        seen.add(state.robot());
-        if (region.isShelter(state.robot())) {
-            return Collections.emptyList();
-        }
-        return region.getMoves(state.robot())
+    public List<PathState> apply(PathState state) {
+        return getNextMoves(state.path())
             .stream()
-            .map(move -> new State(move, state.moves() + 1))
+            .map(move -> nextState(state, move))
+            .toList();
+    }
+
+    private PathState nextState(final PathState state, final Coordinate next) {
+        final var path = Utils.addAndCopy(state.path(), next);
+        return new PathState(path);
+    }
+
+    private List<Coordinate> getNextMoves(final List<Coordinate> path) {
+        return region.getMoves(path.getLast()).stream()
+            .filter(move -> !path.contains(move))
             .toList();
     }
 }

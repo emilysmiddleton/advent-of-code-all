@@ -3,47 +3,25 @@ package esm.aoc.y26.day10;
 import java.util.List;
 
 import esm.aoc.input.InputMapper;
-import esm.aoc.structures.grid.CharGrid;
-import esm.aoc.structures.grid.Coordinate;
-import esm.aoc.structures.tree.DepthFirstIterator;
-import esm.aoc.structures.tree.LazyTreeNode;
 
 import static esm.aoc.input.InputReader.readGroups;
 
 public class MainY26D10 {
 
     static void main(String[] args) {
-        final List<CharGrid> grids = readGroups("2026/day10.txt", InputMapper::readCharGrid);
-        long total = 1;
-        for (final var grid : grids) {
-            long subtotal = 0;
-            final var region = new Region(grid);
-            for (final var entry : region.getGrids().entrySet()) {
-                subtotal += solve(region, entry.getValue(), entry.getKey());
-            }
-            System.out.println(subtotal);
-            total = total * subtotal;
+        final List<Region> regions = readGroups("2026/day10.txt", InputMapper::readCharGrid).stream().map(Region::new).toList();
+        long part1 = 1;
+        long part2 = 1;
+        for (final var region : regions) {
+            System.out.println(region);
+            final var solver = new Solver(region);
+            final long subtotal1 = solver.solveSingle();
+            final long subtotal2 = solver.solveMultiple();
+            part1 = part1 * subtotal1;
+            part2 = part2 * subtotal2;
         }
-        System.out.println(total);
-    }
-
-    private static int solve(final Region region, final CharGrid grid, final Coordinate start) {
-        System.out.println("Solving region");
-        System.out.println(grid);
-        final var rootState = new State(start, 0);
-        final var function = new MoveFunction(region);
-        final var rootNode = new LazyTreeNode<>(function, rootState);
-        final var iterator = new DepthFirstIterator<>(rootNode);
-        int min = Integer.MAX_VALUE;
-        while (iterator.hasNext()) {
-            final var next = iterator.next().state();
-            if (next.isComplete(region) && next.moves() < min) {
-                min = next.moves();
-                System.out.println(min);
-            }
-        }
-        System.out.println(min);
-        return min;
+        System.out.println(part1);
+        System.out.println(part2);
     }
 
 }
