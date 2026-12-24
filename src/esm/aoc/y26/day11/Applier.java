@@ -20,7 +20,6 @@ public class Applier {
         List<ItemRange> result = Collections.singletonList(start);
         for (final var instruction : instructions) {
             result = apply(instruction, result);
-            System.out.println(result.size());
         }
         return result;
     }
