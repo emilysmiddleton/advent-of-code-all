@@ -38,4 +38,24 @@ public class Utils {
         return input.get(input.size() / 2);
     }
 
+    public static long saturatedAdd(long a, long b) {
+        if (b > 0 && a > Long.MAX_VALUE - b) {
+            return Long.MAX_VALUE;
+        }
+        if (b < 0 && a < Long.MIN_VALUE - b) {
+            return Long.MIN_VALUE;
+        }
+        return a + b;
+    }
+
+    public static long saturatedSubtract(long a, long b) {
+        if (b > 0 && a < Long.MIN_VALUE + b) {
+            return Long.MIN_VALUE;
+        }
+        if (b < 0 && a > Long.MAX_VALUE + b) {
+            return Long.MAX_VALUE;
+        }
+        return a - b;
+    }
+
 }
