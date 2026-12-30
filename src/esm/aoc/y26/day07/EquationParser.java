@@ -53,7 +53,7 @@ public class EquationParser {
         final var split = line.split(" is between | and ");
         return List.of(
             new BetweenEquation(x(split[0]), x(split[1]), x(split[2])),
-            new BetweenEquation(y(split[0]), y(split[1]), x(split[2]))
+            new BetweenEquation(y(split[0]), y(split[1]), y(split[2]))
         );
     }
 

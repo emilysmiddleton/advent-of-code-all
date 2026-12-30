@@ -8,6 +8,10 @@ public class MainY26D07 {
         final var lines = readLines("2026/day07.txt", s -> s);
         final var equations = EquationParser.parse(lines);
         System.out.println(equations);
+        final var resolver = new Resolver(equations);
+        resolver.resolve();
+        System.out.println(resolver.getValue("SHOVEL_X"));
+        System.out.println(resolver.getValue("SHOVEL_Y"));
     }
 
 }
