@@ -58,4 +58,11 @@ public class Utils {
         return a - b;
     }
 
+    public static long divideExactly(final long top, final long bottom) {
+        if (top % bottom != 0) {
+            throw new IllegalStateException();
+        }
+        return top / bottom;
+    }
+
 }
