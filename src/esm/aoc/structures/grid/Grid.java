@@ -84,6 +84,9 @@ public class Grid<T> {
 
     @Override
     public String toString() {
+        if (map.isEmpty()) {
+            return "[empty]";
+        }
         final var builder = new StringBuilder();
         for (long y = maxY; y >= minY; y--) {
             for (long x = minX; x <= maxX; x++) {
@@ -141,6 +144,10 @@ public class Grid<T> {
         return getRowValues(maxY);
     }
 
+    public Set<Coordinate> getPerimeter() {
+        return Set.copyOf(filterByKey(k -> k.x() == minX || k.x() == maxY || k.y() == minY || k.y() == maxY));
+    }
+
     public List<Coordinate> getRow(final long y) {
         return filterByKey(c -> c.y() == y);
     }
@@ -155,6 +162,10 @@ public class Grid<T> {
 
     public boolean contains(final Coordinate coordinate) {
         return map.containsKey(coordinate);
+    }
+
+    public long getWidth() {
+        return 1 + maxX - minX;
     }
 
 }
