@@ -26,27 +26,37 @@ public record ThreeVariableEquation(
     }
 
     public void resolve(final Resolver resolver, final ResolvedVariable variable) {
-        if (a.equals(variable.name())) {
-            // m1 * a = m2 * b + m3 * c + n =>
-            // m1 * value = m2 * b + m3 * c + n =>
-            // m2 * b = -m3 * c - m1 * value - n
-            final var newN = variable.value().multiply(-m1).add(-n);
-            final var twoVariable = new TwoVariableEquation(m2 * newN.bottom(), b, -m3 * newN.bottom(), c, newN.top());
+        boolean aMatches = a.equals(variable.name());
+        boolean bMatches = b.equals(variable.name());
+        boolean cMatches = c.equals(variable.name());
+        if (!(aMatches || bMatches || cMatches)) {
+            return;
+        }
+        final long value = variable.value().top();
+        final long factor = variable.value().bottom();
+        final long m1f = m1 * factor;
+        final long m2f = m2 * factor;
+        final long m3f = m3 * factor;
+        final long nf = n * factor;
+        if (aMatches) {
+            // m1f * a = m2f * b + m3f * c + nf =>
+            // m1f * value/f = m2f * b + m3f * c + nf =>
+            // m2f * b = -m3f * c + m1 * value - nf
+            final var twoVariable = new TwoVariableEquation(m2f, b, -m3f, c, m1 * value - nf);
             resolver.replace(this, twoVariable);
         }
-        if (b.equals(variable.name())) {
-            // m1 * a = m2 * b + m3 * c + n =>
-            // m1 * a = m2 * value + m3 * c + n =>
-            // m1 * a = m3 * c + m2 * value + n
-            final var newN = variable.value().multiply(m2).add(n);
-            final var twoVariable = new TwoVariableEquation(m1 * newN.bottom(), a, m3 * newN.bottom(), c, newN.top());
+        if (bMatches) {
+            // m1f * a = m2f * b + m3f * c + nf
+            // m1f * a = m2f * value/f + m3f * c + nf
+            // m1f * a = m3f * c + nf + m2 * value
+            final var twoVariable = new TwoVariableEquation(m1f, a, m3f, c, m2 * value + nf);
             resolver.replace(this, twoVariable);
         }
-        if (c.equals(variable.name())) {
-            // m1 * a = m2 * b + m3 * c + n =>
-            // m1 * a = m2 * b + m3 * value + n
-            final var newN = variable.value().multiply(m3).add(n);
-            final var twoVariable = new TwoVariableEquation(m1 * newN.bottom(), a, m2 * newN.bottom(), b, newN.top());
+        if (cMatches) {
+            // m1f * a = m2f * b + m3f * c + nf
+            // m1f * a = m2f * value/f + m3f * c + nf
+            // m1f * a = m2f * b + m3f * value / f + nf
+            final var twoVariable = new TwoVariableEquation(m1f, a, m2f, b, m3 * value + nf);
             resolver.replace(this, twoVariable);
         }
     }

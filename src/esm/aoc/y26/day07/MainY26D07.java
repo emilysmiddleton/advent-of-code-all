@@ -6,8 +6,7 @@ public class MainY26D07 {
 
     static void main(String[] args) {
         final var lines = readLines("2026/day07.txt", s -> s);
-        final var equations = EquationParser.parse(lines);
-        System.out.println(equations);
+        final var equations = ConvertedEquations.convert(EquationParser.parse(lines));
         final var resolver = new Resolver(equations);
         resolver.resolveSimple();
         System.out.println(resolver.getValue("SHOVEL_X"));

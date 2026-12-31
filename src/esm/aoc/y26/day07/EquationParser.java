@@ -5,7 +5,6 @@ import java.util.List;
 
 public class EquationParser {
 
-
     public static Equations parse(final List<String> lines) {
         final List<AtEquation> atEquations = new ArrayList<>();
         final List<FromEquation> fromEquations = new ArrayList<>();

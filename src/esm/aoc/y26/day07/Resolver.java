@@ -9,19 +9,23 @@ import esm.aoc.structures.maths.Fraction;
 
 public class Resolver {
 
-    private final Equations originalEquations;
     private final List<TwoVariableEquation> unresolvedTwo = new ArrayList<>();
     private final List<ThreeVariableEquation> unresolvedThree = new ArrayList<>();
     private final List<ResolvedVariable> resolvedVariablesToProcess = new ArrayList<>();
     private final Map<String, Fraction> resolvedVariables = new LinkedHashMap<>();
 
-    public Resolver(final Equations equations) {
-        this.originalEquations = equations;
-        equations.fromEquations().stream().map(TwoVariableEquation::convert).forEach(unresolvedTwo::add);
-        equations.betweenEquations().stream().map(ThreeVariableEquation::convert).forEach(unresolvedThree::add);
-        equations.atEquations().stream()
-            .map(at -> new ResolvedVariable(at.x(), new Fraction(at.position())))
-            .forEach(resolvedVariablesToProcess::add);
+    public Resolver(final ConvertedEquations equations) {
+        this.unresolvedTwo.addAll(equations.two());
+        this.unresolvedThree.addAll(equations.three());
+        this.resolvedVariablesToProcess.addAll(equations.variables());
+    }
+
+    public List<TwoVariableEquation> getUnresolvedTwo() {
+        return unresolvedTwo;
+    }
+
+    public List<ThreeVariableEquation> getUnresolvedThree() {
+        return unresolvedThree;
     }
 
     public void resolveSimple() {
@@ -46,8 +50,8 @@ public class Resolver {
         return resolvedVariables.get(name);
     }
 
-    public void resolve(final TwoVariableEquation from, final ResolvedVariable variable) {
-        unresolvedTwo.remove(from);
+    public void resolve(final TwoVariableEquation before, final ResolvedVariable variable) {
+        unresolvedTwo.remove(before);
         resolvedVariablesToProcess.add(variable);
     }
 
@@ -115,4 +119,5 @@ public class Resolver {
         }
         unresolvedTwo.add(after);
     }
+
 }
