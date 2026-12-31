@@ -9,9 +9,12 @@ public class MainY26D07 {
         final var equations = EquationParser.parse(lines);
         System.out.println(equations);
         final var resolver = new Resolver(equations);
-        resolver.resolve();
+        resolver.resolveSimple();
         System.out.println(resolver.getValue("SHOVEL_X"));
         System.out.println(resolver.getValue("SHOVEL_Y"));
+        resolver.resolveExtended();
+        System.out.println(resolver.getValue("X_X"));
+        System.out.println(resolver.getValue("X_Y"));
     }
 
 }
